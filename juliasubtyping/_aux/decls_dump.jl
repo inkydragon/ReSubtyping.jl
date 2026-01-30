@@ -4,7 +4,7 @@
 ### 
 ### NOTE. This file can be used as a standalone script to dump declarations;
 ###       it uses (and includes if necessary) files
-###       [errors.jl], [aux.jl], and [jl_type_decls.jl]
+###       [errors.jl], [_aux.jl], and [jl_type_decls.jl]
 ###
 ### By default, the script dumps declarations of types available in [Main]
 ###   into a file with the name defined in the variable [fname_decls] if
@@ -22,7 +22,7 @@ if !Core.isdefined(:LJ_SRC_FILE_ERRORS)
   include("errors.jl")
 end
 if !Core.isdefined(:LJ_SRC_FILE_AUX) 
-  include("aux.jl")
+  include("_aux.jl")
 end
 if !Core.isdefined(:LJ_SRC_FILE_JL_TYPE_DECLS) 
   include("jl_type_decls.jl")

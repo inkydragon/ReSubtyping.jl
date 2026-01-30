@@ -2,7 +2,7 @@
 ### API for normalization and diagonalization of LJ types
 ### ----------------------------------------------------------------------------
 ### 
-### NOTE. To be included after [aux.jl], [AST.jl], [parsing.jl]
+### NOTE. To be included after [_aux.jl], [AST.jl], [parsing.jl]
 ################################################################################
 
 #push!(LOAD_PATH, "normalization")

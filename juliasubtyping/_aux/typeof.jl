@@ -9,7 +9,7 @@
 # Uncomment includes below to get better support from an editor
 #=
 include("errors.jl")
-include("aux/aux_AST.jl")
+include("_aux/aux_AST.jl")
 include("syntax/AST.jl")
 include("syntax/parsing.jl")
 include("env.jl")

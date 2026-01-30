@@ -20,7 +20,7 @@ using ..lj:
       TDataType, TUnionAll, TSuperUnion, TType, TSuperTuple, TValue,
       TyDeclCol,
       print_collection,
-    # ../aux/migration_aux.jl
+    # ../_aux/migration_aux.jl
       is_notfound_marker,
     # ../errors.jl
       LJErrApplicationException

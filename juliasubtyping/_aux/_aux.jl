@@ -4,7 +4,7 @@
 
 ## Constant to control inclusion of the file
 if !Core.isdefined(:LJ_SRC_FILE_AUX)
-  const LJ_SRC_FILE_AUX = "aux/aux.jl"
+  const LJ_SRC_FILE_AUX = "_aux/_aux.jl"
 end
 
 include("migration_aux.jl") # to support julia-0.7

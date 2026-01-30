@@ -13,7 +13,7 @@ using ..lj:
         ASTBase, TAny, TUnion, EmptyUnion, TVar, TApp, TWhere, TTuple, TName,
         TDataType, TUnionAll, TSuperUnion, TType, TSuperTuple, TValue,
         print_collection,
-      # ../aux/migration_aux.jl
+      # ../_aux/migration_aux.jl
         is_notfound_marker,
       # ../errors.jl
         LJErrApplicationException

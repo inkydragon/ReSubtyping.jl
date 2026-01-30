@@ -2,13 +2,13 @@
 ### Parser for Lambda-Julia
 ### ----------------------------------------------------------------------------
 ### 
-### NOTE. To be included after [errors.jl], [aux.jl], and [AST.jl]
+### NOTE. To be included after [errors.jl], [_aux.jl], and [AST.jl]
 ################################################################################
 
 # Uncomment includes below to get better support from an editor
 #=
 include("../errors.jl")
-include("../aux/aux.jl")
+include("../_aux/_aux.jl")
 include("AST.jl")
 # =#
 

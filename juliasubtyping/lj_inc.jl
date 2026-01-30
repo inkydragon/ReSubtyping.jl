@@ -24,8 +24,8 @@ end
 lj_println_info("LJ init")
 
 # general helper functions
-include("aux/aux.jl")
-include("aux/errors.jl")
+include("_aux/_aux.jl")
+include("_aux/errors.jl")
 
 #----------------------------------------- Dependencies
 
@@ -99,7 +99,7 @@ lj_println_info("include LJ files")
 
 # syntax
 include("syntax/AST.jl")
-include("aux/aux_AST.jl")
+include("_aux/aux_AST.jl")
 include("syntax/parsing.jl")
 
 # loading type declarations
@@ -111,15 +111,15 @@ include("decls_load.jl")
 #----------------------------------------- Lambda-Julia files
 
 # normalization and diagonalization (uses [is_concrete] from [types_utils.jl])
-include("aux/nf-diag.jl") # ROSSEXP
+include("_aux/nf-diag.jl") # ROSSEXP
 
 # subtyping and related
 include("env.jl")
-include("aux/typeof.jl")
-include("aux/types_utils.jl")
+include("_aux/typeof.jl")
+include("_aux/types_utils.jl")
 include("subtype_xml.jl")
-include("aux/simplify.jl")
-include("aux/type_validator.jl")
+include("_aux/simplify.jl")
+include("_aux/type_validator.jl")
 
 lj_println_info("LJ loaded")
 
@@ -177,7 +177,7 @@ function __init__()
     if !isfile(base_types_decls_fname)
       if force_dump
         fname_decls = base_types_decls_fname
-        include("aux/decls_dump.jl")
+        include("_aux/decls_dump.jl")
       else
         throw(LJErrApplicationException("Decls file $(base_types_decls_fname) not found"))
       end

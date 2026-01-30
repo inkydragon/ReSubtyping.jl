@@ -2,14 +2,14 @@
 ### Subtyping for Lambda-Julia types
 ### ----------------------------------------------------------------------------
 ###
-### NOTE. To be included after [errors.jl], [aux.jl], [AST.jl], 
+### NOTE. To be included after [errors.jl], [_aux.jl], [AST.jl], 
 ###       [env.jl], [typeof.jl], and [types_utils.jl]
 ################################################################################
 
 # Uncomment includes below to get better support from an editor
 #=
 include("errors.jl")
-include("aux/aux.jl")
+include("_aux/_aux.jl")
 include("syntax/AST.jl")
 include("env.jl")
 include("typeof.jl")
