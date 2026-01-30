@@ -1,0 +1,339 @@
+$ julia +0.6.2 --load lj.jl
+--- LJ-INFO: LJ init
+--- LJ-INFO: include LJ files
+--- LJ-INFO: LJ loaded
+--- LJ-INFO: Install LJ dependencies
+--- LJ-INFO: Dump decls (if needed)
+Loading type declarations... Done
+               _
+   _       _ _(_)_     |  A fresh approach to technical computing
+  (_)     | (_) (_)    |  Documentation: https://docs.julialang.org
+   _ _   _| |_  __ _   |  Type "?help" for help.
+  | | | | | | |/ _` |  |
+  | | |_| | | | (_| |  |  Version 0.6.2 (2017-12-13 18:08 UTC)
+ _/ |\__'_|_|_|\__'_|  |  Official http://julialang.org/ release
+|__/                   |  x86_64-pc-linux-gnu
+
+julia> lj_subtype("Tuple{Int}", "Tuple{Union{String, T}} where T")
+= true
+= [T ^Any _Int64 R [false|1|0] false]  ||| 
+                   === stats ===
+Rule Name                         # occs  success
+Name_Super                  =>         5       0%
+Top                         =>         3     100%
+Union_Right                 =>         1     100%
+(TAny, TName)               =>         1       0%
+R_Right                     =>         1     100%
+Tuple                       =>         1     100%
+R_Intro                     =>         1     100%
+
+
+julia> set_f_debug(true)
+true
+
+julia> lj_subtype("Tuple{Int}", "Tuple{Union{String, T}} where T")
+
+<?xml version="1.0"?>
+<check>
+<rule id="ASTBase, TWhere">
+<t1>Tuple{Int64}</t1>
+<t2>Tuple{Union{String, T}} where T</t2>
+<env> ||| </env>
+<rule id="TTuple, TTuple">
+<t1>Tuple{Int64}</t1>
+<t2>Tuple{Union{String, T}}</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TUnion">
+<t1>Int64</t1>
+<t2>Union{String, T}</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Int64</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Signed</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Integer</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Real</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Number</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="ASTBase, ASTBase">
+<t1>Any</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>ASTBase, ASTBase</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<rule id="ASTBase, TVar">
+<t1>Int64</t1>
+<t2>T</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="ASTBase, TAny">
+<t1>Int64</t1>
+<t2>Any</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<sub>true</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>Any_Right</id>
+</rule>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Var_Right</id>
+</rule>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Union_Right</id>
+</rule>
+<ConsistencyCheck>
+<v>[T ^Any _Int64 R [false|1|0] false] </v>
+<rule id="ASTBase, TAny">
+<t1>Int64</t1>
+<t2>Any</t2>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Any_Right</id>
+</rule>
+<out>Success.</out>
+</ConsistencyCheck>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>TTuple, TTuple</id>
+</rule>
+<ConsistencyCheck>
+<v>[T ^Any _Int64 R [false|1|0] false] </v>
+<rule id="ASTBase, TAny">
+<t1>Int64</t1>
+<t2>Any</t2>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Any_Right</id>
+</rule>
+<out>Success.</out>
+</ConsistencyCheck>
+<sub>true</sub>
+<env>[T ^Any _Int64 R [false|1|0] false]  ||| </env>
+<id>Where_Right</id>
+</rule>
+<ConsistencyCheck>
+<v>[T ^Any _Int64 R [false|1|0] false] </v>
+<rule id="ASTBase, TAny">
+<t1>Int64</t1>
+<t2>Any</t2>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Any_Right</id>
+</rule>
+<out>Success.</out>
+</ConsistencyCheck>
+</check>
+= true
+= [T ^Any _Int64 R [false|1|0] false]  |||
+                   === stats ===
+Rule Name                         # occs  success
+Name_Super                  =>         5       0%
+Top                         =>         3     100%
+Union_Right                 =>         1     100%
+(TAny, TName)               =>         1       0%
+R_Right                     =>         1     100%
+Tuple                       =>         1     100%
+R_Intro                     =>         1     100%
+
+
+julia> 
+
+julia> lj_subtype_revised("Tuple{Int}", "Tuple{Union{String, T}} where T")
+
+<?xml version="1.0"?>
+<check>
+<rule id="TTuple, ASTBase">
+<t1>Tuple{Int64}</t1>
+<t2>Union{Tuple{String}, Tuple{T} where T}</t2>
+<env> ||| </env>
+<rule id="ASTBase, TUnion-unlift">
+<t1>Tuple{Int64}</t1>
+<t2>Tuple{Union{String, T}} where T</t2>
+<env> ||| </env>
+<rule id="ASTBase, TWhere">
+<t1>Tuple{Int64}</t1>
+<t2>Tuple{Union{String, T}} where T</t2>
+<env> ||| </env>
+<rule id="TTuple, TTuple">
+<t1>Tuple{Int64}</t1>
+<t2>Tuple{Union{String, T}}</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TUnion">
+<t1>Int64</t1>
+<t2>Union{String, T}</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Int64</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Signed</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Integer</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Real</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="TName, TName">
+<t1>Number</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="ASTBase, ASTBase">
+<t1>Any</t1>
+<t2>String</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>ASTBase, ASTBase</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<sub>false</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>TName, TName</id>
+</rule>
+<rule id="ASTBase, TVar">
+<t1>Int64</t1>
+<t2>T</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<rule id="ASTBase, TAny">
+<t1>Int64</t1>
+<t2>Any</t2>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<sub>true</sub>
+<env> ||| [T ^Any _Union{} R [false|0|0] false] </env>
+<id>Any_Right</id>
+</rule>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Var_Right</id>
+</rule>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Union_Right</id>
+</rule>
+<ConsistencyCheck>
+<v>[T ^Any _Int64 R [false|1|0] false] </v>
+<rule id="ASTBase, TAny">
+<t1>Int64</t1>
+<t2>Any</t2>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Any_Right</id>
+</rule>
+<out>Success.</out>
+</ConsistencyCheck>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>TTuple, TTuple</id>
+</rule>
+<ConsistencyCheck>
+<v>[T ^Any _Int64 R [false|1|0] false] </v>
+<rule id="ASTBase, TAny">
+<t1>Int64</t1>
+<t2>Any</t2>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Any_Right</id>
+</rule>
+<out>Success.</out>
+</ConsistencyCheck>
+<sub>true</sub>
+<env>[T ^Any _Int64 R [false|1|0] false]  ||| </env>
+<id>Where_Right</id>
+</rule>
+<sub>true</sub>
+<env>[T ^Any _Int64 R [false|1|0] false]  ||| </env>
+<id>Union-unlift_Right</id>
+</rule>
+<ConsistencyCheck>
+<v>[T ^Any _Int64 R [false|1|0] false] </v>
+<rule id="ASTBase, TAny">
+<t1>Int64</t1>
+<t2>Any</t2>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<sub>true</sub>
+<env> ||| [T ^Any _Int64 R [false|1|0] false] </env>
+<id>Any_Right</id>
+</rule>
+<out>Success.</out>
+</ConsistencyCheck>
+</check>
+= true
+= [T ^Any _Int64 R [false|1|0] false]  |||
+                   === stats ===
+Rule Name                         # occs  success
+Name_Super                  =>         5       0%
+Top                         =>         3     100%
+Union_Right                 =>         1     100%
+(TAny, TName)               =>         1       0%
+R_Right                     =>         1     100%
+Tuple                       =>         1     100%
+R_Intro                     =>         1     100%
+Union-unlift_Right          =>         1     100%
+
+
+julia> lj_parse_and_normalize_type("Tuple{Union{String, T}} where T")
+Union{Tuple{String}, Tuple{T} where T}
+
+julia> lj_parse_and_normalize_type("Tuple{Union{String, T}, T} where T")
+Union{Tuple{String, T} where T, Tuple{T, T} where *T}
+
+julia> 
