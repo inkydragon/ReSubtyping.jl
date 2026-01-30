@@ -9,11 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add MIT LICENSE.txt
+
 ### Changed
 
 - Replace `r"aux"` => `r"_aux"`
 - Fix `lj_julia_dev()`
 - doc: use md style
+- doc: Update README.md
 
 ### Removed
 
