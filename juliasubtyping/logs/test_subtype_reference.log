@@ -1,0 +1,56 @@
+$ julia +0.6.2 tests/test_subtype_reference.jl > logs/test_subtype_reference.log 
+--- LJ-INFO: LJ init
+--- LJ-INFO: include LJ files
+--- LJ-INFO: LJ loaded
+--- LJ-INFO: Install LJ dependencies
+--- LJ-INFO: Dump decls (if needed)
+Loading type declarations... Done
+
+OFFICIAL SUIT 0.6.2 WITHOUT PROPERTIES
+------------------------------------------------------
+Test Summary:                       | Pass  Total
+level 1: no varags, union, UnionAll |   12     12
+Test Summary:                       | Pass  Total
+level diagonal: diagonal rule       |   15     15
+Test Summary:                       | Pass  Total
+level 3: UnionAll                   |   60     60
+Test Summary:                       | Pass  Total
+level 4: Union                      |   15     15
+Test Summary:                       | Pass  Total
+level 5: Union and UnionAll         |   18     18
+Test Summary:                       | Pass  Total
+level 6: tricky lower bounds        |   23     23
+Test Summary:                       | Pass  Total
+level bonus: uncategorized          |    2      2
+Test Summary:                       | Pass  Total
+level Type: Type                    |   20     20
+Test Summary:                       | Pass  Total
+level misc: tests not in functions  |    1      1
+
+                   === stats ===
+Rule Name                         # occs  success
+Name_Super                  =>     18712       0%
+(TAny, TName)               =>      3758       0%
+Refl(Name)                  =>      1644     100%
+Union_Right                 =>      1313      91%
+Union_Left                  =>      1129      93%
+R_Right                     =>       545      91%
+Top                         =>       523     100%
+R_Intro                     =>       375      63%
+App_Inv                     =>       338      74%
+L_Intro                     =>       272      61%
+R_Left                      =>       271      87%
+Refl(TVar)                  =>       244     100%
+Tuple                       =>       235      56%
+Refl(TValue)                =>       166     100%
+L_Left                      =>       137      70%
+L_Right                     =>       102      76%
+Type_Type                   =>        44      72%
+App_Name                    =>        39      94%
+Lift_Union                  =>        18      61%
+Type_Left                   =>        10      20%
+(TAny, T_App)               =>         7       0%
+Type_Right                  =>         7      42%
+(TName, T_App)              =>         4      25%
+R_L                         =>         3       0%
+
