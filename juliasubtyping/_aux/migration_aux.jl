@@ -3,7 +3,7 @@
 ################################################################################
 
 ## Returns true if it is julia 0.7.*
-lj_julia_dev() :: Bool = VERSION > VersionNumber(0,6,2)
+lj_julia_dev() :: Bool = VERSION >= v"0.7"
 
 ## In julia-0.7.0 we need to run [using Pkg] before using Pkg machinery,
 ## [using Printf] to use @printf,
