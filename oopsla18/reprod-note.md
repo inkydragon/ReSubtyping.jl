@@ -86,3 +86,17 @@ drwxr-xr-x  6 osboxes osboxes      4096 Jul  3  2018 Lambda-Julia/
 -rw-r--r--  1 osboxes osboxes      9798 Sep 20  2018 README-artifact.md
 -rw-r--r--  1 osboxes osboxes      4602 Jul  3  2018 README-extra.md
 ```
+
+## Reprod
+
+```bash
+cd ~
+
+make init
+make check_subtype
+make test_subtype
+
+make test_properties
+```
+
+Outputs see: [`logs/`](logs/)

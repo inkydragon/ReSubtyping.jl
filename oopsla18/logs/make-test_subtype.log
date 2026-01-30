@@ -1,0 +1,66 @@
+osboxes@osboxes:~$ make test_subtype 
+
+********************************************
+Running Julia regression suit on LambdaJulia
+********************************************
+
+make -C ~/julia-subtyping-reconstructed/Lambda-Julia/src test_subtype
+make[1]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/src'
+julia tests/test_subtype.jl
+--- LJ-INFO: LJ init
+--- LJ-INFO: include LJ files
+--- LJ-INFO: LJ loaded
+--- LJ-INFO: Install LJ dependencies
+--- LJ-INFO: Dump decls (if needed)
+Loading type declarations... Done
+
+OFFICIAL SUIT 0.6.2 WITHOUT PROPERTIES
+------------------------------------------------------
+Test Summary:                       | Pass  Total
+level 1: no varags, union, UnionAll |   12     12
+Test Summary:                       | Pass  Total
+level diagonal: diagonal rule       |   15     15
+Test Summary:                       | Pass  Total
+level 3: UnionAll                   |   60     60
+Test Summary:                       | Pass  Total
+level 4: Union                      |   15     15
+Test Summary:                       | Pass  Total
+level 5: Union and UnionAll         |   18     18
+Test Summary:                       | Pass  Total
+level 6: tricky lower bounds        |   23     23
+Test Summary:                       | Pass  Total
+level bonus: uncategorized          |    2      2
+Test Summary:                       | Pass  Total
+level Type: Type                    |   20     20
+Test Summary:                       | Pass  Total
+level misc: tests not in functions  |    1      1
+
+                   === stats ===
+Rule Name                         # occs  success
+Name_Super                  =>     18633       0%
+(TAny, TName)               =>      3748       0%
+Refl(Name)                  =>      1546     100%
+Union_Right                 =>      1293      90%
+Union_Left                  =>      1082      93%
+R_Right                     =>       524      90%
+Top                         =>       453     100%
+R_Intro                     =>       375      63%
+App_Inv                     =>       328      74%
+L_Intro                     =>       272      61%
+R_Left                      =>       259      86%
+Tuple                       =>       237      66%
+Refl(TVar)                  =>       207     100%
+Refl(TValue)                =>       152     100%
+L_Left                      =>       131      69%
+L_Right                     =>        88      72%
+Type_Type                   =>        36      72%
+App_Super                   =>        30      93%
+Lift_Union                  =>        18      61%
+Type_Left                   =>        10      20%
+(TAny, T_App)               =>         7       0%
+Type_Right                  =>         7      42%
+(TName, T_App)              =>         4      25%
+R_L                         =>         3       0%
+
+make[1]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/src'
+osboxes@osboxes:~$ 

@@ -1,0 +1,738 @@
+osboxes@osboxes:~$ ls
+Desktop  Downloads  julia  julia-subtyping-reconstructed  Makefile  R
+osboxes@osboxes:~$ make init
+
+***************************************************
+Preparing for artefact evaluation: rebuilding Julia
+***************************************************
+
+cd ~/julia && make clean && make -j2
+make[1]: Entering directory '/home/osboxes/julia'
+make[2]: Entering directory '/home/osboxes/julia/base'
+rm -f ./pcre_h.jl
+rm -f ./errno_h.jl
+rm -f ./build_h.jl
+rm -f ./build_h.jl.phony
+rm -f ./fenv_constants.jl # To be removed
+rm -f ./uv_constants.jl
+rm -f ./file_constants.jl
+rm -f ./version_git.jl
+rm -f ./version_git.jl.phony
+make[2]: Leaving directory '/home/osboxes/julia/base'
+make[2]: Entering directory '/home/osboxes/julia/doc'
+rm -rf _build/* deps/* docbuild.log UnicodeData.txt
+make[2]: Leaving directory '/home/osboxes/julia/doc'
+make[2]: Entering directory '/home/osboxes/julia/src'
+rm -fr /home/osboxes/julia/usr/lib/libjulia* /home/osboxes/julia/usr/lib/libccalltest*
+rm -f ./julia_flisp.boot ./julia_flisp.boot.inc
+rm -f ./*.dbg.obj ./*.o ./*.dwo ./*.so ./*.a
+rm -f ./julia_version.h
+make[2]: Leaving directory '/home/osboxes/julia/src'
+make[2]: Entering directory '/home/osboxes/julia/ui'
+rm -f *.o *.dbg.obj
+rm -f /home/osboxes/julia/usr/bin/julia*
+make[2]: Leaving directory '/home/osboxes/julia/ui'
+make[2]: Entering directory '/home/osboxes/julia/test'
+make[3]: Entering directory '/home/osboxes/julia/test/perf'
+make -C /home/osboxes/julia/test/perf/micro clean
+make[4]: Entering directory '/home/osboxes/julia/test/perf/micro'
+make[4]: Leaving directory '/home/osboxes/julia/test/perf/micro'
+make -C /home/osboxes/julia/test/perf/shootout clean
+make[4]: Entering directory '/home/osboxes/julia/test/perf/shootout'
+rm -f *.txt *~
+make[4]: Leaving directory '/home/osboxes/julia/test/perf/shootout'
+make[3]: Leaving directory '/home/osboxes/julia/test/perf'
+make[2]: Leaving directory '/home/osboxes/julia/test'
+make[2]: Entering directory '/home/osboxes/julia/examples'
+rm -f ./embedding/embedding-debug ./embedding/embedding
+make[2]: Leaving directory '/home/osboxes/julia/examples'
+rm -f /home/osboxes/julia/julia
+rm -f /home/osboxes/julia/*.tar.gz
+rm -f /home/osboxes/julia/usr/tools/stringreplace \
+   /home/osboxes/julia/light-source-dist.tmp /home/osboxes/julia/light-source-dist.tmp1 \
+   /home/osboxes/julia/full-source-dist.tmp /home/osboxes/julia/full-source-dist.tmp1
+rm -fr /home/osboxes/julia/usr/lib/julia
+rm -fr /home/osboxes/julia/usr/share/julia/extras
+rm -f /home/osboxes/julia/usr/.examples
+make[1]: Leaving directory '/home/osboxes/julia'
+make[1]: Entering directory '/home/osboxes/julia'
+Copying in usr/share/doc/julia/examples
+make[2]: Entering directory '/home/osboxes/julia/deps'
+make[2]: Leaving directory '/home/osboxes/julia/deps'
+make[2]: Entering directory '/home/osboxes/julia/src'
+make[2]: Entering directory '/home/osboxes/julia/base'
+    PERL base/pcre_h.jl
+    PERL base/errno_h.jl
+    FLISP src/julia_flisp.boot
+    PERL base/build_h.jl.phony
+    PERL base/file_constants.jl
+    FLISP src/julia_flisp.boot.inc
+    PERL base/uv_constants.jl
+make[2]: Leaving directory '/home/osboxes/julia/src'
+make[2]: Entering directory '/home/osboxes/julia/src'
+    PERL base/version_git.jl.phony
+make[2]: Leaving directory '/home/osboxes/julia/base'
+make[2]: Entering directory '/home/osboxes/julia/src'
+    CC usr/lib/libccalltest.so
+    CC src/jltypes.o
+make[2]: Leaving directory '/home/osboxes/julia/src'
+    CC src/gf.o
+    CC src/typemap.o
+    CC src/ast.o
+    CC src/builtins.o
+    CC src/module.o
+    CC src/interpreter.o
+    CC src/symbol.o
+    CC src/dlload.o
+    CC src/sys.o
+    CC src/init.o
+/home/osboxes/julia/src/sys.c: In function ‘jl_readuntil’:
+/home/osboxes/julia/src/sys.c:284:17: warning: unused variable ‘truncret’ [-Wunused-variable]
+             int truncret = ios_trunc(&dest, n); // it should always be possible to truncate dest
+                 ^
+    CC src/task.o
+    CC src/array.o
+    CC src/dump.o
+    CC src/toplevel.o
+    CC src/jl_uv.o
+    CC src/datatype.o
+    CC src/simplevector.o
+    CC src/APInt-C.o
+    CC src/runtime_intrinsics.o
+    CC src/runtime_ccall.o
+    CC src/precompile.o
+    CC src/threadgroup.o
+    CC src/threading.o
+    CC src/stackwalk.o
+    CC src/gc.o
+    CC src/gc-debug.o
+    CC src/gc-pages.o
+    CC src/method.o
+    CC src/jlapi.o
+    CC src/signal-handling.o
+    CC src/safepoint.o
+    CC src/jloptions.o
+    CC src/timing.o
+    CC src/subtype.o
+    CC src/rtutils.o
+    CC src/codegen.o
+    CC src/jitlayers.o
+    CC src/disasm.o
+    CC src/debuginfo.o
+/home/osboxes/julia/src/codegen.cpp: In function ‘jl_llvm_functions_t jl_compile_linfo(jl_method_instance_t**, jl_code_info_t*, size_t, const jl_cgparams_t*)’:
+/home/osboxes/julia/src/codegen.cpp:1163:27: warning: variable ‘li’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+     jl_method_instance_t *li = *pli;
+                           ^
+/home/osboxes/julia/src/codegen.cpp: In function ‘llvm::Function* jl_cfunction_object(jl_function_t*, jl_value_t*, jl_tupletype_t*)’:
+/home/osboxes/julia/src/codegen.cpp:4831:69: warning: argument ‘declrt’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+ static Function *jl_cfunction_object(jl_function_t *ff, jl_value_t *declrt, jl_tupletype_t *argt)
+                                                                     ^
+In file included from /home/osboxes/julia/src/intrinsics.cpp:7:0,
+                 from /home/osboxes/julia/src/codegen.cpp:2213:
+/home/osboxes/julia/src/ccall.cpp: In function ‘jl_cgval_t emit_ccall(jl_value_t**, size_t, jl_codectx_t*)’:
+/home/osboxes/julia/src/ccall.cpp:1573:10: warning: variable ‘isVa’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+     bool isVa;
+          ^
+/home/osboxes/julia/src/ccall.cpp:1574:12: warning: variable ‘nargt’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+     size_t nargt;
+            ^
+/home/osboxes/julia/src/ccall.cpp:1577:10: warning: variable ‘static_rt’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+     bool static_rt;
+          ^
+/home/osboxes/julia/src/ccall.cpp:1791:21: warning: variable ‘frt’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+         jl_value_t *frt = expr_type(args[6], ctx);
+                     ^
+/home/osboxes/julia/src/ccall.cpp:1493:43: warning: argument ‘args’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+ static jl_cgval_t emit_ccall(jl_value_t **args, size_t nargs, jl_codectx_t *ctx)
+                                           ^
+/home/osboxes/julia/src/ccall.cpp:1493:56: warning: argument ‘nargs’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+ static jl_cgval_t emit_ccall(jl_value_t **args, size_t nargs, jl_codectx_t *ctx)
+                                                        ^
+    CC src/llvm-simdloop.o
+    CC src/llvm-ptls.o
+    CC src/llvm-gcroot.o
+    CC src/cgmemmgr.o
+    LINK usr/lib/libjulia.so.0.6.2
+make[2]: Leaving directory '/home/osboxes/julia/src'
+make[2]: Entering directory '/home/osboxes/julia/ui'
+    CC ui/repl.o
+    LINK usr/bin/julia
+make[2]: Leaving directory '/home/osboxes/julia/ui'
+make[2]: Entering directory '/home/osboxes/julia'
+    JULIA usr/lib/julia/inference.ji
+essentials.jl
+ctypes.jl
+generator.jl
+reflection.jl
+options.jl
+promotion.jl
+tuple.jl
+pair.jl
+traits.jl
+range.jl
+expr.jl
+error.jl
+bool.jl
+number.jl
+int.jl
+operators.jl
+pointer.jl
+indices.jl
+array.jl
+abstractarray.jl
+hashing.jl
+nofloat_hashing.jl
+reduce.jl
+bitarray.jl
+intset.jl
+associative.jl
+docs/core.jl
+inference.jl
+make[2]: Leaving directory '/home/osboxes/julia'
+make[2]: Entering directory '/home/osboxes/julia'
+    JULIA usr/lib/julia/sys.o
+coreio.jl
+exports.jl
+essentials.jl
+ctypes.jl
+base.jl
+generator.jl
+reflection.jl
+options.jl
+promotion.jl
+tuple.jl
+pair.jl
+traits.jl
+range.jl
+twiceprecision.jl
+expr.jl
+error.jl
+bool.jl
+number.jl
+int.jl
+operators.jl
+pointer.jl
+refpointer.jl
+checked.jl
+WARNING: Method definition (::Type{T})(Any) in module Inference at coreimg.jl:14 overwritten in module Base at sysimg.jl:77.
+indices.jl
+array.jl
+abstractarray.jl
+subarray.jl
+hashing.jl
+rounding.jl
+float.jl
+complex.jl
+rational.jl
+multinverses.jl
+abstractarraymath.jl
+arraymath.jl
+char.jl
+strings/string.jl
+simdloop.jl
+reduce.jl
+reshapedarray.jl
+bitarray.jl
+intset.jl
+associative.jl
+dict.jl
+set.jl
+iterators.jl
+build_h.jl
+version_git.jl
+osutils.jl
+c.jl
+sysinfo.jl
+io.jl
+iostream.jl
+iobuffer.jl
+intfuncs.jl
+strings/strings.jl
+strings/errors.jl
+strings/types.jl
+strings/basic.jl
+strings/search.jl
+strings/util.jl
+strings/io.jl
+strings/utf8proc.jl
+parse.jl
+shell.jl
+regex.jl
+pcre.jl
+show.jl
+cartesian.jl
+multidimensional.jl
+permuteddimsarray.jl
+nullable.jl
+broadcast.jl
+base64.jl
+version.jl
+WARNING: ignoring non-zero build number for VERSION
+libc.jl
+libdl.jl
+env.jl
+libuv.jl
+uv_constants.jl
+event.jl
+task.jl
+lock.jl
+threads.jl
+weakkeydict.jl
+stream.jl
+socket.jl
+filesystem.jl
+process.jl
+multimedia.jl
+grisu/grisu.jl
+methodshow.jl
+floatfuncs.jl
+math.jl
+reducedim.jl
+ordering.jl
+sort.jl
+WARNING: Method definition searchsortedfirst(AbstractArray{T, 1} where T, Any) in module Sort at sort.jl:216 overwritten at sort.jl:218.
+WARNING: Method definition searchsortedlast(AbstractArray{T, 1} where T, Any) in module Sort at sort.jl:216 overwritten at sort.jl:218.
+WARNING: Method definition searchsorted(AbstractArray{T, 1} where T, Any) in module Sort at sort.jl:216 overwritten at sort.jl:218.
+gmp.jl
+mpfr.jl
+combinatorics.jl
+hashing2.jl
+dSFMT.jl
+random.jl
+printf.jl
+meta.jl
+Enums.jl
+serialize.jl
+channels.jl
+mmap.jl
+datafmt.jl
+deepcopy.jl
+interactiveutil.jl
+summarysize.jl
+replutil.jl
+test.jl
+i18n.jl
+initdefs.jl
+Terminals.jl
+LineEdit.jl
+REPLCompletions.jl
+REPL.jl
+client.jl
+stacktraces.jl
+util.jl
+linalg/linalg.jl
+statistics.jl
+irrationals.jl
+dft.jl
+dsp.jl
+fastmath.jl
+libgit2/libgit2.jl
+pkg/pkg.jl
+profile.jl
+dates/Dates.jl
+sparse/sparse.jl
+asyncmap.jl
+distributed/Distributed.jl
+sharedarray.jl
+loading.jl
+threadcall.jl
+deprecated.jl
+docs/helpdb.jl
+docs/helpdb/Base.jl
+docs/basedocs.jl
+markdown/Markdown.jl
+docs/Docs.jl
+/home/osboxes/julia/base/precompile.jl
+    LINK usr/lib/julia/sys.so
+make[2]: Leaving directory '/home/osboxes/julia'
+make[1]: Leaving directory '/home/osboxes/julia'
+cd ~/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062 && make clean && make -j2 -f Makefile.fresh && make -j2
+make[1]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+Warning: git information unavailable; versioning information limited
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/base'
+Warning: git information unavailable; versioning information limited
+rm -f ./pcre_h.jl
+rm -f ./errno_h.jl
+rm -f ./build_h.jl
+rm -f ./build_h.jl.phony
+rm -f ./fenv_constants.jl # To be removed
+rm -f ./uv_constants.jl
+rm -f ./file_constants.jl
+rm -f ./version_git.jl
+rm -f ./version_git.jl.phony
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/base'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/doc'
+Warning: git information unavailable; versioning information limited
+rm -rf _build/* deps/* docbuild.log UnicodeData.txt
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/doc'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+Warning: git information unavailable; versioning information limited
+rm -fr /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/usr/lib/libjulia* /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/usr/lib/libccalltest*
+rm -f ./julia_flisp.boot ./julia_flisp.boot.inc
+rm -f ./*.dbg.obj ./*.o ./*.dwo ./*.so ./*.a
+rm -f ./julia_version.h
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/ui'
+Warning: git information unavailable; versioning information limited
+rm -f *.o *.dbg.obj
+rm -f /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/usr/bin/julia*
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/ui'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test'
+Warning: git information unavailable; versioning information limited
+make[3]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test/perf'
+Warning: git information unavailable; versioning information limited
+make -C /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test/perf/micro clean
+make[4]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test/perf/micro'
+Warning: git information unavailable; versioning information limited
+make[4]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test/perf/micro'
+make -C /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test/perf/shootout clean
+make[4]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test/perf/shootout'
+Warning: git information unavailable; versioning information limited
+rm -f *.txt *~
+make[4]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test/perf/shootout'
+make[3]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test/perf'
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/test'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/examples'
+Warning: git information unavailable; versioning information limited
+rm -f ./embedding/embedding-debug ./embedding/embedding
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/examples'
+rm -f /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/julia
+rm -f /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/*.tar.gz
+rm -f /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/usr/tools/stringreplace \
+   /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/light-source-dist.tmp /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/light-source-dist.tmp1 \
+   /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/full-source-dist.tmp /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/full-source-dist.tmp1
+rm -fr /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/usr/lib/julia
+rm -fr /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/usr/share/julia/extras
+rm -f /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/usr/.examples
+make[1]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+make[1]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+Warning: git information unavailable; versioning information limited
+Copying in usr/share/doc/julia/examples
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/deps'
+Warning: git information unavailable; versioning information limited
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/deps'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/base'
+Warning: git information unavailable; versioning information limited
+Warning: git information unavailable; versioning information limited
+    FLISP src/julia_flisp.boot
+    PERL base/pcre_h.jl
+    PERL base/errno_h.jl
+    PERL base/build_h.jl.phony
+    PERL base/file_constants.jl
+Makefile:95: "WARNING: Generating boilerplate git version info"
+    PERL base/uv_constants.jl
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/base'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+Warning: git information unavailable; versioning information limited
+    FLISP src/julia_flisp.boot.inc
+    CC usr/lib/libccalltest.so
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+Warning: git information unavailable; versioning information limited
+    CC src/jltypes.o
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+    CC src/gf.o
+    CC src/typemap.o
+    CC src/ast.o
+    CC src/builtins.o
+    CC src/module.o
+    CC src/interpreter.o
+    CC src/symbol.o
+    CC src/dlload.o
+    CC src/sys.o
+    CC src/init.o
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/sys.c: In function ‘jl_readuntil’:
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/sys.c:284:17: warning: unused variable ‘truncret’ [-Wunused-variable]
+             int truncret = ios_trunc(&dest, n); // it should always be possible to truncate dest
+                 ^
+    CC src/task.o
+    CC src/array.o
+    CC src/dump.o
+    CC src/toplevel.o
+    CC src/jl_uv.o
+    CC src/datatype.o
+    CC src/simplevector.o
+    CC src/APInt-C.o
+    CC src/runtime_intrinsics.o
+    CC src/runtime_ccall.o
+    CC src/precompile.o
+    CC src/threadgroup.o
+    CC src/threading.o
+    CC src/stackwalk.o
+    CC src/gc.o
+    CC src/gc-debug.o
+    CC src/gc-pages.o
+    CC src/method.o
+    CC src/jlapi.o
+    CC src/signal-handling.o
+    CC src/safepoint.o
+    CC src/jloptions.o
+    CC src/timing.o
+    CC src/subtypeold.o
+    CC src/rtutils.o
+    CC src/codegen.o
+    CC src/jitlayers.o
+    CC src/disasm.o
+    CC src/debuginfo.o
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/codegen.cpp: In function ‘jl_llvm_functions_t jl_compile_linfo(jl_method_instance_t**, jl_code_info_t*, size_t, const jl_cgparams_t*)’:
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/codegen.cpp:1163:27: warning: variable ‘li’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+     jl_method_instance_t *li = *pli;
+                           ^
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/codegen.cpp: In function ‘llvm::Function* jl_cfunction_object(jl_function_t*, jl_value_t*, jl_tupletype_t*)’:
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/codegen.cpp:4831:69: warning: argument ‘declrt’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+ static Function *jl_cfunction_object(jl_function_t *ff, jl_value_t *declrt, jl_tupletype_t *argt)
+                                                                     ^
+In file included from /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/intrinsics.cpp:7:0,
+                 from /home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/codegen.cpp:2213:
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/ccall.cpp: In function ‘jl_cgval_t emit_ccall(jl_value_t**, size_t, jl_codectx_t*)’:
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/ccall.cpp:1573:10: warning: variable ‘isVa’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+     bool isVa;
+          ^
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/ccall.cpp:1574:12: warning: variable ‘nargt’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+     size_t nargt;
+            ^
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/ccall.cpp:1577:10: warning: variable ‘static_rt’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+     bool static_rt;
+          ^
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/ccall.cpp:1791:21: warning: variable ‘frt’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+         jl_value_t *frt = expr_type(args[6], ctx);
+                     ^
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/ccall.cpp:1493:43: warning: argument ‘args’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+ static jl_cgval_t emit_ccall(jl_value_t **args, size_t nargs, jl_codectx_t *ctx)
+                                           ^
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src/ccall.cpp:1493:56: warning: argument ‘nargs’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+ static jl_cgval_t emit_ccall(jl_value_t **args, size_t nargs, jl_codectx_t *ctx)
+                                                        ^
+    CC src/llvm-simdloop.o
+    CC src/llvm-ptls.o
+    CC src/llvm-gcroot.o
+    CC src/cgmemmgr.o
+    LINK usr/lib/libjulia.so.0.6.2
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/ui'
+Warning: git information unavailable; versioning information limited
+    CC ui/repl.o
+    LINK usr/bin/julia
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/ui'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+Warning: git information unavailable; versioning information limited
+    JULIA usr/lib/julia/inference.ji
+essentials.jl
+ctypes.jl
+generator.jl
+reflection.jl
+options.jl
+promotion.jl
+tuple.jl
+pair.jl
+traits.jl
+range.jl
+expr.jl
+error.jl
+bool.jl
+number.jl
+int.jl
+operators.jl
+pointer.jl
+indices.jl
+array.jl
+abstractarray.jl
+hashing.jl
+nofloat_hashing.jl
+reduce.jl
+bitarray.jl
+intset.jl
+associative.jl
+docs/core.jl
+inference.jl
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+Warning: git information unavailable; versioning information limited
+    JULIA usr/lib/julia/sys.o
+coreio.jl
+exports.jl
+essentials.jl
+ctypes.jl
+base.jl
+generator.jl
+reflection.jl
+options.jl
+promotion.jl
+tuple.jl
+pair.jl
+traits.jl
+range.jl
+twiceprecision.jl
+expr.jl
+error.jl
+bool.jl
+number.jl
+int.jl
+operators.jl
+pointer.jl
+refpointer.jl
+checked.jl
+WARNING: Method definition (::Type{T})(Any) in module Inference at coreimg.jl:14 overwritten in module Base at sysimg.jl:77.
+indices.jl
+array.jl
+abstractarray.jl
+subarray.jl
+hashing.jl
+rounding.jl
+float.jl
+complex.jl
+rational.jl
+multinverses.jl
+abstractarraymath.jl
+arraymath.jl
+char.jl
+strings/string.jl
+simdloop.jl
+reduce.jl
+reshapedarray.jl
+bitarray.jl
+intset.jl
+associative.jl
+dict.jl
+set.jl
+iterators.jl
+build_h.jl
+version_git.jl
+osutils.jl
+c.jl
+sysinfo.jl
+io.jl
+iostream.jl
+iobuffer.jl
+intfuncs.jl
+strings/strings.jl
+strings/errors.jl
+strings/types.jl
+strings/basic.jl
+strings/search.jl
+strings/util.jl
+strings/io.jl
+strings/utf8proc.jl
+parse.jl
+shell.jl
+regex.jl
+pcre.jl
+show.jl
+cartesian.jl
+multidimensional.jl
+permuteddimsarray.jl
+nullable.jl
+broadcast.jl
+base64.jl
+version.jl
+libc.jl
+libdl.jl
+env.jl
+libuv.jl
+uv_constants.jl
+event.jl
+task.jl
+lock.jl
+threads.jl
+weakkeydict.jl
+stream.jl
+socket.jl
+filesystem.jl
+process.jl
+multimedia.jl
+grisu/grisu.jl
+methodshow.jl
+floatfuncs.jl
+math.jl
+reducedim.jl
+ordering.jl
+sort.jl
+WARNING: Method definition searchsortedfirst(AbstractArray{T, 1} where T, Any) in module Sort at sort.jl:216 overwritten at sort.jl:218.
+WARNING: Method definition searchsortedlast(AbstractArray{T, 1} where T, Any) in module Sort at sort.jl:216 overwritten at sort.jl:218.
+WARNING: Method definition searchsorted(AbstractArray{T, 1} where T, Any) in module Sort at sort.jl:216 overwritten at sort.jl:218.
+gmp.jl
+mpfr.jl
+combinatorics.jl
+hashing2.jl
+dSFMT.jl
+random.jl
+printf.jl
+meta.jl
+Enums.jl
+serialize.jl
+channels.jl
+mmap.jl
+datafmt.jl
+deepcopy.jl
+interactiveutil.jl
+summarysize.jl
+replutil.jl
+test.jl
+i18n.jl
+initdefs.jl
+Terminals.jl
+LineEdit.jl
+REPLCompletions.jl
+REPL.jl
+client.jl
+stacktraces.jl
+util.jl
+linalg/linalg.jl
+statistics.jl
+irrationals.jl
+dft.jl
+dsp.jl
+fastmath.jl
+libgit2/libgit2.jl
+pkg/pkg.jl
+profile.jl
+dates/Dates.jl
+sparse/sparse.jl
+asyncmap.jl
+distributed/Distributed.jl
+sharedarray.jl
+loading.jl
+threadcall.jl
+deprecated.jl
+docs/helpdb.jl
+docs/helpdb/Base.jl
+docs/basedocs.jl
+markdown/Markdown.jl
+docs/Docs.jl
+/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/base/precompile.jl
+    LINK usr/lib/julia/sys.so
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+make[1]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+make[1]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+Warning: git information unavailable; versioning information limited
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/deps'
+Warning: git information unavailable; versioning information limited
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/deps'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/base'
+Warning: git information unavailable; versioning information limited
+Warning: git information unavailable; versioning information limited
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+Warning: git information unavailable; versioning information limited
+WARNING: Using boilerplate git version info
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/base'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+Warning: git information unavailable; versioning information limited
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+    CC src/subtype.o
+    LINK usr/lib/libjulia.so.0.6.2
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/src'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/ui'
+Warning: git information unavailable; versioning information limited
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062/ui'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+Warning: git information unavailable; versioning information limited
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+make[2]: Entering directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+Warning: git information unavailable; versioning information limited
+make[2]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+make[1]: Leaving directory '/home/osboxes/julia-subtyping-reconstructed/Lambda-Julia/julia-log-062'
+osboxes@osboxes:~$ 
+osboxes@osboxes:~$ 

@@ -1,0 +1,29 @@
+osboxes@osboxes:~$ make check_subtype 
+
+**************************************************************
+Super simple demo showing a call to the subtype implementation
+**************************************************************
+[[[[[  Will check: Vector{Int} <: Union{Vector, String}  ]]]]]
+
+cd ~/julia-subtyping-reconstructed/Lambda-Julia/src && \
+julia -L "lj.jl" -e 'println(lj_subtype("Vector{Int}", "Union{Vector, String}"))'    
+--- LJ-INFO: LJ init
+--- LJ-INFO: include LJ files
+--- LJ-INFO: LJ loaded
+--- LJ-INFO: Install LJ dependencies
+--- LJ-INFO: Dump decls (if needed)
+Loading type declarations... Done
+= true
+= [T ^Int64 _Int64 R [false|0|1] false]  ||| 
+                   === stats ===
+Rule Name                         # occs  success
+Refl(Name)                  =>         2     100%
+Refl(TValue)                =>         2     100%
+App_Inv                     =>         1     100%
+Union_Right                 =>         1     100%
+R_Intro                     =>         1     100%
+R_Right                     =>         1     100%
+Top                         =>         1     100%
+R_Left                      =>         1     100%
+
+osboxes@osboxes:~$ 
