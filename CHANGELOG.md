@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Removed
+
+
+## [1.0.1] - 2026-01-31
+
+### Added
+
 - Add MIT LICENSE.txt
 
 ### Changed
@@ -17,8 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix `lj_julia_dev()`
 - doc: use md style
 - doc: Update README.md
-
-### Removed
 
 
 ## [1.0.0] - 2018-04-17
