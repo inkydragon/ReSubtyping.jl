@@ -1,0 +1,905 @@
+osboxes@osboxes:~/julia-subtyping-reconstructed$ tree . -L 4
+.
+├── Lambda-Julia
+│   ├── julia-log-062
+│   │   ├── appveyor.yml
+│   │   ├── base
+│   │   │   ├── abstractarray.jl
+│   │   │   ├── abstractarraymath.jl
+│   │   │   ├── array.jl
+│   │   │   ├── arraymath.jl
+│   │   │   ├── associative.jl
+│   │   │   ├── asyncmap.jl
+│   │   │   ├── atomics.jl
+│   │   │   ├── base64.jl
+│   │   │   ├── base.jl
+│   │   │   ├── bitarray.jl
+│   │   │   ├── bool.jl
+│   │   │   ├── boot.jl
+│   │   │   ├── broadcast.jl
+│   │   │   ├── build_h.jl
+│   │   │   ├── cartesian.jl
+│   │   │   ├── channels.jl
+│   │   │   ├── char.jl
+│   │   │   ├── checked.jl
+│   │   │   ├── c.jl
+│   │   │   ├── client.jl
+│   │   │   ├── combinatorics.jl
+│   │   │   ├── complex.jl
+│   │   │   ├── coreimg.jl
+│   │   │   ├── coreio.jl
+│   │   │   ├── ctypes.jl
+│   │   │   ├── datafmt.jl
+│   │   │   ├── dates
+│   │   │   ├── deepcopy.jl
+│   │   │   ├── deprecated.jl
+│   │   │   ├── dft.jl
+│   │   │   ├── dict.jl
+│   │   │   ├── distributed
+│   │   │   ├── docs
+│   │   │   ├── dSFMT.jl
+│   │   │   ├── dsp.jl
+│   │   │   ├── emoji_symbols.jl
+│   │   │   ├── Enums.jl
+│   │   │   ├── env.jl
+│   │   │   ├── errno_h.jl
+│   │   │   ├── errno.jl
+│   │   │   ├── error.jl
+│   │   │   ├── essentials.jl
+│   │   │   ├── event.jl
+│   │   │   ├── exports.jl
+│   │   │   ├── expr.jl
+│   │   │   ├── fastmath.jl
+│   │   │   ├── fft
+│   │   │   ├── file_constants.jl
+│   │   │   ├── file.jl
+│   │   │   ├── filesystem.jl
+│   │   │   ├── floatfuncs.jl
+│   │   │   ├── float.jl
+│   │   │   ├── generator.jl
+│   │   │   ├── gmp.jl
+│   │   │   ├── grisu
+│   │   │   ├── hashing2.jl
+│   │   │   ├── hashing.jl
+│   │   │   ├── i18n.jl
+│   │   │   ├── indices.jl
+│   │   │   ├── inference.jl
+│   │   │   ├── initdefs.jl
+│   │   │   ├── interactiveutil.jl
+│   │   │   ├── intfuncs.jl
+│   │   │   ├── int.jl
+│   │   │   ├── intset.jl
+│   │   │   ├── iobuffer.jl
+│   │   │   ├── io.jl
+│   │   │   ├── iostream.jl
+│   │   │   ├── irrationals.jl
+│   │   │   ├── iterators.jl
+│   │   │   ├── latex_symbols.jl
+│   │   │   ├── libc.jl
+│   │   │   ├── libdl.jl
+│   │   │   ├── libgit2
+│   │   │   ├── libuv.jl
+│   │   │   ├── linalg
+│   │   │   ├── LineEdit.jl
+│   │   │   ├── loading.jl
+│   │   │   ├── lock.jl
+│   │   │   ├── locks.jl
+│   │   │   ├── Makefile
+│   │   │   ├── markdown
+│   │   │   ├── math.jl
+│   │   │   ├── meta.jl
+│   │   │   ├── methodshow.jl
+│   │   │   ├── mmap.jl
+│   │   │   ├── mpfr.jl
+│   │   │   ├── multidimensional.jl
+│   │   │   ├── multimedia.jl
+│   │   │   ├── multinverses.jl
+│   │   │   ├── nofloat_hashing.jl
+│   │   │   ├── nullable.jl
+│   │   │   ├── number.jl
+│   │   │   ├── operators.jl
+│   │   │   ├── options.jl
+│   │   │   ├── ordering.jl
+│   │   │   ├── osutils.jl
+│   │   │   ├── pair.jl
+│   │   │   ├── parse.jl
+│   │   │   ├── path.jl
+│   │   │   ├── pcre_h.jl
+│   │   │   ├── pcre.jl
+│   │   │   ├── permuteddimsarray.jl
+│   │   │   ├── pkg
+│   │   │   ├── pointer.jl
+│   │   │   ├── poll.jl
+│   │   │   ├── precompile.jl
+│   │   │   ├── printf.jl
+│   │   │   ├── process.jl
+│   │   │   ├── profile.jl
+│   │   │   ├── promotion.jl
+│   │   │   ├── random.jl
+│   │   │   ├── range.jl
+│   │   │   ├── rational.jl
+│   │   │   ├── reducedim.jl
+│   │   │   ├── reduce.jl
+│   │   │   ├── reflection.jl
+│   │   │   ├── refpointer.jl
+│   │   │   ├── regex.jl
+│   │   │   ├── REPLCompletions.jl
+│   │   │   ├── REPL.jl
+│   │   │   ├── replutil.jl
+│   │   │   ├── reshapedarray.jl
+│   │   │   ├── rounding.jl
+│   │   │   ├── serialize.jl
+│   │   │   ├── set.jl
+│   │   │   ├── sharedarray.jl
+│   │   │   ├── shell.jl
+│   │   │   ├── show.jl
+│   │   │   ├── simdloop.jl
+│   │   │   ├── socket.jl
+│   │   │   ├── sort.jl
+│   │   │   ├── sparse
+│   │   │   ├── special
+│   │   │   ├── stacktraces.jl
+│   │   │   ├── statistics.jl
+│   │   │   ├── stat.jl
+│   │   │   ├── stream.jl
+│   │   │   ├── strings
+│   │   │   ├── subarray.jl
+│   │   │   ├── summarysize.jl
+│   │   │   ├── sysimg.jl
+│   │   │   ├── sysinfo.jl
+│   │   │   ├── task.jl
+│   │   │   ├── Terminals.jl
+│   │   │   ├── test.jl
+│   │   │   ├── threadcall.jl
+│   │   │   ├── threadingconstructs.jl
+│   │   │   ├── threads.jl
+│   │   │   ├── traits.jl
+│   │   │   ├── tuple.jl
+│   │   │   ├── twiceprecision.jl
+│   │   │   ├── util.jl
+│   │   │   ├── uv_constants.jl
+│   │   │   ├── version_git.jl
+│   │   │   ├── version_git.sh
+│   │   │   ├── version.jl
+│   │   │   └── weakkeydict.jl
+│   │   ├── contrib
+│   │   │   ├── ackrc
+│   │   │   ├── add_license_to_files.jl
+│   │   │   ├── build_sysimg.jl
+│   │   │   ├── check-whitespace.sh
+│   │   │   ├── commit-name.sh
+│   │   │   ├── ctags
+│   │   │   ├── debug_bootstrap.gdb
+│   │   │   ├── download_cmake.sh
+│   │   │   ├── filterArgs.sh
+│   │   │   ├── fixup-libgfortran.sh
+│   │   │   ├── fixup-libstdc++.sh
+│   │   │   ├── install.sh
+│   │   │   ├── julia.appdata.xml
+│   │   │   ├── julia-config.jl
+│   │   │   ├── julia.desktop
+│   │   │   ├── julia.hrc
+│   │   │   ├── julia.lang
+│   │   │   ├── Julia_Notepad++.xml
+│   │   │   ├── julia.svg
+│   │   │   ├── julia.xml
+│   │   │   ├── mac
+│   │   │   ├── Notepad++_2_Julia.ahk
+│   │   │   ├── prepare_release.sh
+│   │   │   ├── README.ackrc.txt
+│   │   │   ├── README.ctags.txt
+│   │   │   ├── README.md
+│   │   │   ├── relative_path.sh
+│   │   │   ├── repackage_system_suitesparse4.make
+│   │   │   ├── stringreplace.c
+│   │   │   ├── travis_fastfail.sh
+│   │   │   ├── vagrant
+│   │   │   ├── valgrind-julia.supp
+│   │   │   └── windows
+│   │   ├── CONTRIBUTING.md
+│   │   ├── deps
+│   │   │   ├── arpack.mk
+│   │   │   ├── blas.mk
+│   │   │   ├── checksums
+│   │   │   ├── curl.mk
+│   │   │   ├── dsfmt.mk
+│   │   │   ├── fftw.mk
+│   │   │   ├── gfortblas.alias
+│   │   │   ├── gfortblas.c
+│   │   │   ├── gmp.mk
+│   │   │   ├── libdSFMT.def
+│   │   │   ├── libgit2.mk
+│   │   │   ├── libgit2.version
+│   │   │   ├── libssh2.mk
+│   │   │   ├── libssh2.version
+│   │   │   ├── libuv.mk
+│   │   │   ├── libuv.version
+│   │   │   ├── llvm.mk
+│   │   │   ├── llvm-options.mk
+│   │   │   ├── llvm-ver.make
+│   │   │   ├── Makefile
+│   │   │   ├── mbedtls.mk
+│   │   │   ├── mpfr.mk
+│   │   │   ├── NATIVE.cmake
+│   │   │   ├── objconv.mk
+│   │   │   ├── openblas.version
+│   │   │   ├── openlibm.mk
+│   │   │   ├── openlibm.version
+│   │   │   ├── openspecfun.mk
+│   │   │   ├── openspecfun.version
+│   │   │   ├── patchelf.mk
+│   │   │   ├── patches
+│   │   │   ├── pcre.mk
+│   │   │   ├── scratch
+│   │   │   ├── srccache
+│   │   │   ├── suitesparse.mk
+│   │   │   ├── SuiteSparse_wrapper.c
+│   │   │   ├── tools
+│   │   │   ├── unwind.mk
+│   │   │   ├── utf8proc.mk
+│   │   │   ├── utf8proc.version
+│   │   │   ├── valgrind
+│   │   │   └── Versions.make
+│   │   ├── DISTRIBUTING.md
+│   │   ├── doc
+│   │   │   ├── images
+│   │   │   ├── Makefile
+│   │   │   ├── make.jl
+│   │   │   ├── man
+│   │   │   ├── NEWS-update.jl
+│   │   │   ├── README.md
+│   │   │   ├── REQUIRE
+│   │   │   └── src
+│   │   ├── etc
+│   │   │   └── juliarc.jl
+│   │   ├── examples
+│   │   │   ├── bubblesort.jl
+│   │   │   ├── clustermanager
+│   │   │   ├── dictchannel.jl
+│   │   │   ├── embedding
+│   │   │   ├── juliatypes.jl
+│   │   │   ├── lru.jl
+│   │   │   ├── lru_test.jl
+│   │   │   ├── Makefile
+│   │   │   ├── ModInts.jl
+│   │   │   ├── ndgrid.jl
+│   │   │   ├── queens.jl
+│   │   │   ├── quine.jl
+│   │   │   ├── staged.jl
+│   │   │   ├── time.jl
+│   │   │   ├── typetree.jl
+│   │   │   └── wordcount.jl
+│   │   ├── HISTORY.md
+│   │   ├── julia -> usr/bin/julia
+│   │   ├── LICENSE.md
+│   │   ├── Makefile
+│   │   ├── Makefile.fresh
+│   │   ├── Make.inc
+│   │   ├── NEWS.md
+│   │   ├── README.arm.md
+│   │   ├── README.md
+│   │   ├── README.windows.md
+│   │   ├── src
+│   │   │   ├── abi_aarch64.cpp
+│   │   │   ├── abi_arm.cpp
+│   │   │   ├── abi_llvm.cpp
+│   │   │   ├── abi_ppc64le.cpp
+│   │   │   ├── abi_win32.cpp
+│   │   │   ├── abi_win64.cpp
+│   │   │   ├── abi_x86_64.cpp
+│   │   │   ├── abi_x86.cpp
+│   │   │   ├── anticodegen.c
+│   │   │   ├── APInt-C.cpp
+│   │   │   ├── APInt-C.h
+│   │   │   ├── APInt-C.o
+│   │   │   ├── array.c
+│   │   │   ├── array.o
+│   │   │   ├── ast.c
+│   │   │   ├── ast.o
+│   │   │   ├── ast.scm
+│   │   │   ├── bin2hex.scm
+│   │   │   ├── builtin_proto.h
+│   │   │   ├── builtins.c
+│   │   │   ├── builtins.o
+│   │   │   ├── ccall.cpp
+│   │   │   ├── ccalltest.c
+│   │   │   ├── cgmemmgr.cpp
+│   │   │   ├── cgmemmgr.o
+│   │   │   ├── cgutils.cpp
+│   │   │   ├── codegen.cpp
+│   │   │   ├── codegen_internal.h
+│   │   │   ├── codegen.o
+│   │   │   ├── common_symbols1.inc
+│   │   │   ├── common_symbols2.inc
+│   │   │   ├── datatype.c
+│   │   │   ├── datatype.o
+│   │   │   ├── debuginfo.cpp
+│   │   │   ├── debuginfo.o
+│   │   │   ├── disasm.cpp
+│   │   │   ├── disasm.o
+│   │   │   ├── dlload.c
+│   │   │   ├── dlload.o
+│   │   │   ├── dump.c
+│   │   │   ├── dump.o
+│   │   │   ├── file_constants.h
+│   │   │   ├── fix_llvm_assert.h
+│   │   │   ├── flisp
+│   │   │   ├── gc.c
+│   │   │   ├── gc-debug.c
+│   │   │   ├── gc-debug.o
+│   │   │   ├── gc.h
+│   │   │   ├── gc.o
+│   │   │   ├── gc-pages.c
+│   │   │   ├── gc-pages.o
+│   │   │   ├── gen_sysimg_symtab.jl
+│   │   │   ├── getopt.c
+│   │   │   ├── getopt.h
+│   │   │   ├── gf.c
+│   │   │   ├── gf.o
+│   │   │   ├── init.c
+│   │   │   ├── init.o
+│   │   │   ├── interpreter.c
+│   │   │   ├── interpreter.o
+│   │   │   ├── intrinsics.cpp
+│   │   │   ├── intrinsics.h
+│   │   │   ├── jitlayers.cpp
+│   │   │   ├── jitlayers.h
+│   │   │   ├── jitlayers.o
+│   │   │   ├── jlapi.c
+│   │   │   ├── jlapi.o
+│   │   │   ├── jlfrontend.scm
+│   │   │   ├── jloptions.c
+│   │   │   ├── jloptions.o
+│   │   │   ├── jltypes.c
+│   │   │   ├── jltypes.o
+│   │   │   ├── jl_uv.c
+│   │   │   ├── jl_uv.o
+│   │   │   ├── julia.expmap
+│   │   │   ├── julia_flisp.boot
+│   │   │   ├── julia_flisp.boot.inc
+│   │   │   ├── julia.h
+│   │   │   ├── julia_internal.h
+│   │   │   ├── julia-parser.scm
+│   │   │   ├── julia-syntax.scm
+│   │   │   ├── julia_threads.h
+│   │   │   ├── julia_version.h
+│   │   │   ├── llvm-gcroot.cpp
+│   │   │   ├── llvm-gcroot.o
+│   │   │   ├── llvm-ptls.cpp
+│   │   │   ├── llvm-ptls.o
+│   │   │   ├── llvm-simdloop.cpp
+│   │   │   ├── llvm-simdloop.o
+│   │   │   ├── llvm-version.h
+│   │   │   ├── macroexpand.scm
+│   │   │   ├── Makefile
+│   │   │   ├── Makefile.fresh
+│   │   │   ├── match.scm
+│   │   │   ├── method.c
+│   │   │   ├── method.o
+│   │   │   ├── mk_julia_flisp_boot.scm
+│   │   │   ├── module.c
+│   │   │   ├── module.o
+│   │   │   ├── options.h
+│   │   │   ├── precompile.c
+│   │   │   ├── precompile.o
+│   │   │   ├── rtutils.c
+│   │   │   ├── rtutils.o
+│   │   │   ├── runtime_ccall.cpp
+│   │   │   ├── runtime_ccall.o
+│   │   │   ├── runtime_intrinsics.c
+│   │   │   ├── runtime_intrinsics.o
+│   │   │   ├── safepoint.c
+│   │   │   ├── safepoint.o
+│   │   │   ├── signal-handling.c
+│   │   │   ├── signal-handling.o
+│   │   │   ├── signals-mach.c
+│   │   │   ├── signals-unix.c
+│   │   │   ├── signals-win.c
+│   │   │   ├── simplevector.c
+│   │   │   ├── simplevector.o
+│   │   │   ├── stackwalk.c
+│   │   │   ├── stackwalk.o
+│   │   │   ├── subtype.c
+│   │   │   ├── subtype.o
+│   │   │   ├── subtypeold.c
+│   │   │   ├── subtypeold.o
+│   │   │   ├── support
+│   │   │   ├── symbol.c
+│   │   │   ├── symbol.o
+│   │   │   ├── sys.c
+│   │   │   ├── sys.o
+│   │   │   ├── table.c
+│   │   │   ├── task.c
+│   │   │   ├── task.o
+│   │   │   ├── threadgroup.c
+│   │   │   ├── threadgroup.h
+│   │   │   ├── threadgroup.o
+│   │   │   ├── threading.c
+│   │   │   ├── threading.h
+│   │   │   ├── threading.o
+│   │   │   ├── timing.c
+│   │   │   ├── timing.h
+│   │   │   ├── timing.o
+│   │   │   ├── toplevel.c
+│   │   │   ├── toplevel.o
+│   │   │   ├── typemap.c
+│   │   │   ├── typemap.o
+│   │   │   ├── utils.scm
+│   │   │   ├── uv_constants.h
+│   │   │   └── Windows.mk
+│   │   ├── test
+│   │   │   ├── abstractarray.jl
+│   │   │   ├── ambiguous.jl
+│   │   │   ├── arrayops.jl
+│   │   │   ├── asmvariant.jl
+│   │   │   ├── backtrace.jl
+│   │   │   ├── base64.jl
+│   │   │   ├── bigfloat.jl
+│   │   │   ├── bigint.jl
+│   │   │   ├── bitarray.jl
+│   │   │   ├── blas.jl
+│   │   │   ├── boundscheck_exec.jl
+│   │   │   ├── boundscheck.jl
+│   │   │   ├── broadcast.jl
+│   │   │   ├── cartesian.jl
+│   │   │   ├── ccall.jl
+│   │   │   ├── channels.jl
+│   │   │   ├── char.jl
+│   │   │   ├── checked.jl
+│   │   │   ├── choosetests.jl
+│   │   │   ├── cmdlineargs.jl
+│   │   │   ├── codegen.jl
+│   │   │   ├── combinatorics.jl
+│   │   │   ├── compile.jl
+│   │   │   ├── complex.jl
+│   │   │   ├── copy.jl
+│   │   │   ├── core.jl
+│   │   │   ├── datafmt.jl
+│   │   │   ├── dates
+│   │   │   ├── deprecation_exec.jl
+│   │   │   ├── dict.jl
+│   │   │   ├── dimensionful.jl
+│   │   │   ├── distributed_exec.jl
+│   │   │   ├── distributed.jl
+│   │   │   ├── docs.jl
+│   │   │   ├── download.jl
+│   │   │   ├── dsp.jl
+│   │   │   ├── enums.jl
+│   │   │   ├── env.jl
+│   │   │   ├── error.jl
+│   │   │   ├── euler.jl
+│   │   │   ├── examples.jl
+│   │   │   ├── fastmath.jl
+│   │   │   ├── fft.jl
+│   │   │   ├── file.jl
+│   │   │   ├── float16.jl
+│   │   │   ├── floatapprox.jl
+│   │   │   ├── floatfuncs.jl
+│   │   │   ├── functional.jl
+│   │   │   ├── goto.jl
+│   │   │   ├── grisu.jl
+│   │   │   ├── hashing.jl
+│   │   │   ├── i18n.jl
+│   │   │   ├── inference.jl
+│   │   │   ├── inline.jl
+│   │   │   ├── intfuncs.jl
+│   │   │   ├── int.jl
+│   │   │   ├── intrinsics.jl
+│   │   │   ├── intset.jl
+│   │   │   ├── iobuffer.jl
+│   │   │   ├── iostream.jl
+│   │   │   ├── iterators.jl
+│   │   │   ├── keywordargs.jl
+│   │   │   ├── libdl.jl
+│   │   │   ├── libgit2
+│   │   │   ├── libgit2-helpers.jl
+│   │   │   ├── libgit2.jl
+│   │   │   ├── libgit2-online.jl
+│   │   │   ├── linalg
+│   │   │   ├── lineedit.jl
+│   │   │   ├── llvmcall2.jl
+│   │   │   ├── llvmcall.jl
+│   │   │   ├── llvmpasses
+│   │   │   ├── loading.jl
+│   │   │   ├── Makefile
+│   │   │   ├── markdown.jl
+│   │   │   ├── math.jl
+│   │   │   ├── meta.jl
+│   │   │   ├── misc.jl
+│   │   │   ├── mmap.jl
+│   │   │   ├── mod2pi.jl
+│   │   │   ├── mpfr.jl
+│   │   │   ├── netload
+│   │   │   ├── nullable.jl
+│   │   │   ├── numbers.jl
+│   │   │   ├── offsetarray.jl
+│   │   │   ├── operators.jl
+│   │   │   ├── osutils.jl
+│   │   │   ├── parse.jl
+│   │   │   ├── path.jl
+│   │   │   ├── perf
+│   │   │   ├── pkg.jl
+│   │   │   ├── pollfd.jl
+│   │   │   ├── printf.jl
+│   │   │   ├── profile.jl
+│   │   │   ├── random.jl
+│   │   │   ├── ranges.jl
+│   │   │   ├── read.jl
+│   │   │   ├── reducedim.jl
+│   │   │   ├── reduce.jl
+│   │   │   ├── reflection.jl
+│   │   │   ├── regex.jl
+│   │   │   ├── replcompletions.jl
+│   │   │   ├── repl.jl
+│   │   │   ├── replutil.jl
+│   │   │   ├── resolvedata1.jl
+│   │   │   ├── resolve.jl
+│   │   │   ├── rounding.jl
+│   │   │   ├── runtests.jl
+│   │   │   ├── serialize.jl
+│   │   │   ├── sets.jl
+│   │   │   ├── show.jl
+│   │   │   ├── simdloop.jl
+│   │   │   ├── socket.jl
+│   │   │   ├── sorting.jl
+│   │   │   ├── sparse
+│   │   │   ├── spawn.jl
+│   │   │   ├── specificity.jl
+│   │   │   ├── stacktraces.jl
+│   │   │   ├── staged.jl
+│   │   │   ├── statistics.jl
+│   │   │   ├── strings
+│   │   │   ├── subarray.jl
+│   │   │   ├── subtype.jl
+│   │   │   ├── sysinfo.jl
+│   │   │   ├── testdefs.jl
+│   │   │   ├── testenv.jl
+│   │   │   ├── test_exec.jl
+│   │   │   ├── TestHelpers.jl
+│   │   │   ├── test.jl
+│   │   │   ├── test_sourcepath.jl
+│   │   │   ├── threads.jl
+│   │   │   ├── topology.jl
+│   │   │   ├── triplequote.jl
+│   │   │   ├── tuple.jl
+│   │   │   ├── unicode
+│   │   │   ├── util
+│   │   │   ├── vecelement.jl
+│   │   │   ├── version.jl
+│   │   │   ├── workspace.jl
+│   │   │   └── worlds.jl
+│   │   ├── ui
+│   │   │   ├── Makefile
+│   │   │   ├── repl.c
+│   │   │   └── repl.o
+│   │   ├── usr
+│   │   │   ├── bin
+│   │   │   ├── etc
+│   │   │   ├── include
+│   │   │   ├── lib
+│   │   │   ├── libexec
+│   │   │   ├── manifest
+│   │   │   ├── share
+│   │   │   └── tools
+│   │   ├── usr-staging
+│   │   │   ├── arpack-ng-3.3.0.tgz
+│   │   │   ├── curl-7.56.0.tgz
+│   │   │   ├── dsfmt-2.2.3.tgz
+│   │   │   ├── fftw-3.3.6-pl1-double.tgz
+│   │   │   ├── fftw-3.3.6-pl1-single.tgz
+│   │   │   ├── gmp-6.1.2.tgz
+│   │   │   ├── libgit2-2fcb8705e584ca61f6c4657525c9d2713f6a39d2.tgz
+│   │   │   ├── libssh2-30e9c1347e3b8baa2951db612f05e6d87fc8e2f2.tgz
+│   │   │   ├── libunwind-1.1-julia2.tgz
+│   │   │   ├── libuv-d8ab1c6a33e77bf155facb54215dd8798e13825d.tgz
+│   │   │   ├── llvm-3.9.1
+│   │   │   ├── mbedtls-2.3.0-gpl.tgz
+│   │   │   ├── mpfr-3.1.5.tgz
+│   │   │   ├── openblas-85636ff1a015d04d3a8f960bc644b85ee5157135.tgz
+│   │   │   ├── openlibm-1581174c85f7b645b15ba1ac1c3a98fb601f0fe7.tgz
+│   │   │   ├── openspecfun-39699a1c1824bf88410cabb8a7438af91ea98f4c.tgz
+│   │   │   ├── patchelf-0.9.tgz
+│   │   │   ├── pcre2-10.23.tgz
+│   │   │   └── utf8proc-40e605959eb5cb90b2587fa88e3b661558fbc55a.tgz
+│   │   ├── VERSION
+│   │   └── Windows.inc
+│   ├── logging
+│   │   ├── oopsla-pkgs-logs
+│   │   │   ├── AutoGrad
+│   │   │   ├── AxisArrays
+│   │   │   ├── BayesNets
+│   │   │   ├── BenchmarkTools
+│   │   │   ├── Bio
+│   │   │   ├── BlackBoxOptim
+│   │   │   ├── Blink
+│   │   │   ├── BuildExecutable
+│   │   │   ├── Calculus
+│   │   │   ├── Clustering
+│   │   │   ├── Compose
+│   │   │   ├── Cubature
+│   │   │   ├── Cxx
+│   │   │   ├── DataFlow
+│   │   │   ├── DataFrames
+│   │   │   ├── DataFramesMeta
+│   │   │   ├── DataStructures
+│   │   │   ├── DecisionTree
+│   │   │   ├── Devectorize
+│   │   │   ├── DifferentialEquations
+│   │   │   ├── Distances
+│   │   │   ├── DSGE
+│   │   │   ├── DSP
+│   │   │   ├── FastGaussQuadrature
+│   │   │   ├── Flux
+│   │   │   ├── ForwardDiff
+│   │   │   ├── FunctionalCollections
+│   │   │   ├── Gadfly
+│   │   │   ├── Gallium
+│   │   │   ├── GitHub
+│   │   │   ├── GLM
+│   │   │   ├── GPUArrays
+│   │   │   ├── GR
+│   │   │   ├── GraphLayout
+│   │   │   ├── Graphs
+│   │   │   ├── HDF5
+│   │   │   ├── HttpServer
+│   │   │   ├── HypothesisTests
+│   │   │   ├── IJulia
+│   │   │   ├── Interact
+│   │   │   ├── Interpolations
+│   │   │   ├── IterativeSolvers
+│   │   │   ├── Iterators
+│   │   │   ├── JLD
+│   │   │   ├── JSON
+│   │   │   ├── JuliaFEM
+│   │   │   ├── JuliaParser
+│   │   │   ├── JuMP
+│   │   │   ├── Knet
+│   │   │   ├── Lazy
+│   │   │   ├── LightGraphs
+│   │   │   ├── Lint
+│   │   │   ├── LowRankModels
+│   │   │   ├── Luxor
+│   │   │   ├── MAT
+│   │   │   ├── Merlin
+│   │   │   ├── MixedModels
+│   │   │   ├── MLBase
+│   │   │   ├── Mocha
+│   │   │   ├── MultivariateStats
+│   │   │   ├── Mustache
+│   │   │   ├── Mux
+│   │   │   ├── MXNet
+│   │   │   ├── NMF
+│   │   │   ├── OnlineStats
+│   │   │   ├── Optim
+│   │   │   ├── PackageCompiler
+│   │   │   ├── Parameters
+│   │   │   ├── ParserCombinator
+│   │   │   ├── Playground
+│   │   │   ├── Plots
+│   │   │   ├── POMDPs
+│   │   │   ├── ProgressMeter
+│   │   │   ├── ProtoBuf
+│   │   │   ├── PyCall
+│   │   │   ├── QuantEcon
+│   │   │   ├── QuantumOptics
+│   │   │   ├── Query
+│   │   │   ├── Reactive
+│   │   │   ├── ReadStat
+│   │   │   ├── Requests
+│   │   │   ├── ReverseDiff
+│   │   │   ├── Revise
+│   │   │   ├── ScikitLearn
+│   │   │   ├── Sims
+│   │   │   ├── SIUnits
+│   │   │   ├── SQLite
+│   │   │   ├── StaticArrays
+│   │   │   ├── StatsBase
+│   │   │   ├── Sundials
+│   │   │   ├── TensorFlow
+│   │   │   ├── TensorOperations
+│   │   │   ├── TextAnalysis
+│   │   │   ├── TimeSeries
+│   │   │   ├── TSne
+│   │   │   ├── UnicodePlots
+│   │   │   ├── Unitful
+│   │   │   ├── VoronoiDelaunay
+│   │   │   ├── Wavelets
+│   │   │   └── Weave
+│   │   ├── oopsla-pkgs-logs-copy
+│   │   │   ├── AxisArrays
+│   │   │   ├── BenchmarkTools
+│   │   │   ├── Cubature
+│   │   │   ├── DataStructures
+│   │   │   ├── GitHub
+│   │   │   ├── validation-err.txt
+│   │   │   └── validation-res.txt
+│   │   └── oopsla-pkgs-validation-results
+│   │       ├── AutoGrad
+│   │       ├── AxisArrays
+│   │       ├── BayesNets
+│   │       ├── BenchmarkTools
+│   │       ├── Bio
+│   │       ├── BlackBoxOptim
+│   │       ├── Blink
+│   │       ├── BuildExecutable
+│   │       ├── Calculus
+│   │       ├── Clustering
+│   │       ├── Compose
+│   │       ├── Cubature
+│   │       ├── Cxx
+│   │       ├── DataFlow
+│   │       ├── DataFrames
+│   │       ├── DataFramesMeta
+│   │       ├── DataStructures
+│   │       ├── DecisionTree
+│   │       ├── Devectorize
+│   │       ├── DifferentialEquations
+│   │       ├── Distances
+│   │       ├── DSGE
+│   │       ├── DSP
+│   │       ├── FastGaussQuadrature
+│   │       ├── Flux
+│   │       ├── ForwardDiff
+│   │       ├── FunctionalCollections
+│   │       ├── Gadfly
+│   │       ├── Gallium
+│   │       ├── GitHub
+│   │       ├── GLM
+│   │       ├── GPUArrays
+│   │       ├── GR
+│   │       ├── GraphLayout
+│   │       ├── Graphs
+│   │       ├── HDF5
+│   │       ├── HttpServer
+│   │       ├── HypothesisTests
+│   │       ├── IJulia
+│   │       ├── Interact
+│   │       ├── Interpolations
+│   │       ├── IterativeSolvers
+│   │       ├── Iterators
+│   │       ├── JLD
+│   │       ├── JSON
+│   │       ├── JuliaFEM
+│   │       ├── JuliaParser
+│   │       ├── JuMP
+│   │       ├── Knet
+│   │       ├── Lazy
+│   │       ├── LightGraphs
+│   │       ├── Lint
+│   │       ├── LowRankModels
+│   │       ├── Luxor
+│   │       ├── MAT
+│   │       ├── Merlin
+│   │       ├── MixedModels
+│   │       ├── MLBase
+│   │       ├── Mocha
+│   │       ├── MultivariateStats
+│   │       ├── Mustache
+│   │       ├── Mux
+│   │       ├── MXNet
+│   │       ├── NMF
+│   │       ├── OnlineStats
+│   │       ├── Optim
+│   │       ├── PackageCompiler
+│   │       ├── Parameters
+│   │       ├── ParserCombinator
+│   │       ├── Playground
+│   │       ├── Plots
+│   │       ├── POMDPs
+│   │       ├── ProgressMeter
+│   │       ├── ProtoBuf
+│   │       ├── PyCall
+│   │       ├── QuantEcon
+│   │       ├── QuantumOptics
+│   │       ├── Query
+│   │       ├── Reactive
+│   │       ├── ReadStat
+│   │       ├── Requests
+│   │       ├── ReverseDiff
+│   │       ├── Revise
+│   │       ├── rules-stats.json
+│   │       ├── ScikitLearn
+│   │       ├── Sims
+│   │       ├── SIUnits
+│   │       ├── SQLite
+│   │       ├── StaticArrays
+│   │       ├── StatsBase
+│   │       ├── Sundials
+│   │       ├── TensorFlow
+│   │       ├── TensorOperations
+│   │       ├── TextAnalysis
+│   │       ├── TimeSeries
+│   │       ├── TSne
+│   │       ├── UnicodePlots
+│   │       ├── Unitful
+│   │       ├── validation-err.txt
+│   │       ├── validation-res.txt
+│   │       ├── VoronoiDelaunay
+│   │       ├── Wavelets
+│   │       └── Weave
+│   ├── src
+│   │   ├── aux
+│   │   │   ├── aux_AST.jl
+│   │   │   ├── aux.jl
+│   │   │   ├── decls_dump.jl
+│   │   │   ├── errors.jl
+│   │   │   ├── jl_type_decls.jl
+│   │   │   ├── migration_aux.jl
+│   │   │   ├── nf-diag.jl
+│   │   │   ├── rules_map.jl
+│   │   │   ├── simplify.jl
+│   │   │   ├── typeof.jl
+│   │   │   ├── types_utils.jl
+│   │   │   └── type_validator.jl
+│   │   ├── decls_base_inferred.json
+│   │   ├── decls_load.jl
+│   │   ├── env.jl
+│   │   ├── lj_inc.jl
+│   │   ├── lj.jl
+│   │   ├── logging
+│   │   │   ├── collect_logs.py
+│   │   │   ├── copy_logs.sh
+│   │   │   ├── extract_huge-types_logs.jl
+│   │   │   ├── filter_uniques.jl
+│   │   │   └── log_program.py
+│   │   ├── Makefile
+│   │   ├── normalization
+│   │   │   ├── aux_nf.jl
+│   │   │   ├── diagonality.jl
+│   │   │   ├── normal-form.jl
+│   │   │   └── upper-bound.jl
+│   │   ├── pkgs_list
+│   │   │   ├── pkgs-test-suit-par.txt
+│   │   │   ├── pkgs-test-suit-seq.txt
+│   │   │   ├── pkgs-test-suit-short.txt
+│   │   │   └── pkgs-test-suit.txt
+│   │   ├── run-validate.py
+│   │   ├── sa_stats
+│   │   │   ├── extract_method_types.jl
+│   │   │   ├── make-data.jl
+│   │   │   ├── make-data.sh
+│   │   │   └── type_stats.jl
+│   │   ├── subtype_xml.jl
+│   │   ├── syntax
+│   │   │   ├── AST.jl
+│   │   │   └── parsing.jl
+│   │   ├── tests
+│   │   │   ├── test_all.jl
+│   │   │   ├── test_parsing.jl
+│   │   │   ├── test_properties.jl
+│   │   │   ├── test_subtype_defs.jl
+│   │   │   ├── test_subtype.jl
+│   │   │   └── test_typeof.jl
+│   │   └── validation
+│   │       ├── collect_results.jl
+│   │       ├── install_test_deps.jl
+│   │       ├── Monads.jl
+│   │       ├── process_logs_body.jl
+│   │       ├── process_logs_bulk.py
+│   │       ├── process_logs_entry.jl
+│   │       ├── process_logs_entry_par.jl
+│   │       ├── process_logs.jl
+│   │       ├── process_logs_par.jl
+│   │       ├── process_logs.py
+│   │       ├── README.md
+│   │       ├── rules_stats
+│   │       ├── spec-beats-subt.jl
+│   │       ├── tmp
+│   │       └── x.json
+│   └── stats
+│       ├── agg.json
+│       ├── figure1.pdf
+│       ├── figure2.pdf
+│       ├── figure3.pdf
+│       ├── JuliaCache
+│       │   ├── lib
+│       │   └── v0.6
+│       ├── make_figure.html
+│       └── make_figure.Rmd
+├── oopsla-pkgs-logs.tar.gz
+├── oopsla-pkgs-validation-results.zip
+├── README-artifact.md
+└── README-extra.md
+
+284 directories, 616 files
+osboxes@osboxes:~/julia-subtyping-reconstructed$ 
